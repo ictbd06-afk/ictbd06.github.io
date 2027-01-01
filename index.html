@@ -40,6 +40,12 @@ h2.sec{text-align:center;font-size:clamp(26px,6vw,40px);margin:0 0 6px}.secsub{t
 footer{text-align:center;padding:34px 18px 90px;color:#9dbfa9;line-height:1.9}
 footer a{color:#7ee2a8;font-weight:700;text-decoration:none}
 .float{position:fixed;right:16px;bottom:16px;z-index:60;background:#25d366;color:#fff;padding:15px 22px;border-radius:99px;font-weight:800;text-decoration:none;box-shadow:0 10px 26px rgba(0,0,0,.4)}
+
+.orb{width:150px;height:150px;margin:26px auto 4px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7ee2a8,#14532d 55%,#071a10);box-shadow:0 30px 60px rgba(0,0,0,.55),inset -18px -18px 40px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font-size:64px;animation:float3d 5s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float3d{0%,100%{transform:rotateY(-14deg) rotateX(6deg) translateY(0)}50%{transform:rotateY(14deg) rotateX(-6deg) translateY(-16px)}}
+.orbits{display:flex;gap:14px;justify-content:center;margin-top:18px;font-size:30px}
+.orbits span{animation:bob 3s ease-in-out infinite;display:inline-block}
+.orbits span:nth-child(2){animation-delay:.4s}.orbits span:nth-child(3){animation-delay:.8s}.orbits span:nth-child(4){animation-delay:1.2s}
 .reveal{opacity:0;transform:translateY(34px);transition:all .7s ease}.reveal.in{opacity:1;transform:none}
 </style></head><body>
 <nav><div class="logo">Noor<span>Falah</span> Group</div>
@@ -49,7 +55,7 @@ footer a{color:#7ee2a8;font-weight:700;text-decoration:none}
 <h1>দুনিয়ায় সেবা,<br><span class="gold">আখিরাতে জবাবদিহি</span></h1>
 <p class="sub">প্রবাসী ও বাংলাদেশের পরিবারের জন্য বিশ্বস্ত সেবা — নিরাপদ খাবার, ইসলামিক উপহার, ডিজিটাল সেবা ও টিকিট, সব এক ছাদের নিচে।</p>
 <div class="btns"><a class="btn" href="https://wa.me/8801781785130">WhatsApp-এ যোগাযোগ</a><a class="btn2" href="#services">সেবা দেখুন ↓</a></div>
-<div class="scroll">নিচে স্ক্রল করুন ↓</div></header>
+<div class="orb">🌿</div><div class="orbits"><span>🐟</span><span>🎁</span><span>💻</span><span>✈️</span></div><div class="scroll">নিচে স্ক্রল করুন ↓</div></header>
 <section id="services"><div class="wrap">
 <h2 class="sec reveal">আমাদের সেবা</h2><p class="secsub reveal">কার্ডে ক্লিক করলে বিস্তারিত জানতে পারবেন</p>
 <div class="grid">
