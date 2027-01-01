@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ictbd06-afk.github.io/ictbd06.github.io/sitemap.xml
