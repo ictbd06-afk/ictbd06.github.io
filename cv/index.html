@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gulf CV Builder — NoorFalah Group</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f2f4f2;color:#14231a}
+.wrap{max-width:1100px;margin:auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+h1{font-size:24px;margin:0 0 4px}label{display:block;font-weight:700;margin:14px 0 5px;font-size:14px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #cbd5cc;border-radius:10px;font-size:15px}
+button{background:#14532d;color:#fff;border:0;padding:14px 22px;border-radius:12px;font-weight:800;font-size:16px;cursor:pointer;width:100%;margin-top:18px}
+#cv{background:#fff;width:210mm;max-width:100%;min-height:260mm;padding:16mm 15mm;margin:auto;box-shadow:0 4px 20px rgba(0,0,0,.15);font-size:13px;line-height:1.55}
+#cv h2{margin:0;font-size:24px;color:#14532d}#cv .role{font-size:16px;font-weight:700;color:#b8860b;margin:2px 0 8px}
+#cv h3{border-bottom:2px solid #14532d;color:#14532d;padding-bottom:3px;margin:16px 0 7px;font-size:15px}
+#cv ul{margin:4px 0;padding-left:18px}
+@media print{body{background:#fff}.noprint{display:none!important}.wrap{display:block;padding:0}#cv{box-shadow:none;width:210mm;min-height:auto;padding:14mm}@page{size:A4;margin:0}}
+</style></head><body>
+<div class="wrap">
+<div class="card noprint"><h1>Gulf CV Builder</h1><p>তথ্য বসান, পাশে CV তৈরি হবে। শেষে PDF ডাউনলোড করুন। NoorFalah Group</p>
+<label>নাম (passport অনুযায়ী)</label><input id="name" value="MD EXAMPLE MIAH" oninput="u()">
+<label>কাজ / পদের নাম</label><select id="role" onchange="u()">
+<option>Electrician</option><option>Plumber</option><option>Mason</option><option>Driver</option><option>Cleaner</option><option>Welder</option><option>Carpenter</option><option>Steel Fixer</option><option>AC Technician</option><option>Accountant</option>
+</select>
+<label>মোবাইল / WhatsApp (দেশের কোডসহ)</label><input id="phone" value="+965 0000 0000" oninput="u()">
+<label>ঠিকানা / জেলা, দেশ</label><input id="addr" value="Faridpur, Bangladesh | Now in Kuwait" oninput="u()">
+<label>জন্মতারিখ ও বয়স</label><input id="dob" value="01 Jan 1995 (32 years)" oninput="u()">
+<label>Passport মেয়াদ শেষ</label><input id="pass" value="2031" oninput="u()">
+<label>ভাষা</label><input id="lang" value="Bangla (native), Arabic (basic), English (basic), Hindi (basic)" oninput="u()">
+<label>কোম্পানির নাম</label><input id="comp" value="ABC Contracting Co., Kuwait" oninput="u()">
+<label>কত বছর কাজ</label><input id="years" value="2021 - Present (5 years)" oninput="u()">
+<label>নিজের কাজের বিবরণ (সংখ্যাসহ লিখুন)</label><textarea id="desc" rows="3" oninput="u()">Completed wiring work in residential and commercial buildings. Led a team and finished projects on time.</textarea>
+<label>Certificate (থাকলে)</label><input id="cert" value="" placeholder="যেমন: BMET Technical Training Centre, 2020" oninput="u()">
+<button onclick="window.print()">PDF ডাউনলোড করুন (A4)</button>
+<p style="font-size:13px;color:#5b6b60">মিথ্যা তথ্য দেবেন না। Passport নম্বর CV-তে দেবেন না।</p></div>
+<div><div id="cv"></div></div>
+</div>
+<script>
+var skills={
+"Electrician":["House and commercial building wiring","DB board, MCB and load calculation","Generator and motor maintenance","Fault finding and repair with safety rules"],
+"Plumber":["Water supply and drainage pipe fitting","Bathroom and kitchen sanitary installation","Leak detection and repair","PVC, PPR and GI pipe work"],
+"Mason":["Brick work, plaster and tiles","Concrete casting and shuttering support","Reading simple drawings and measurements","Finishing work with quality checking"],
+"Driver":["Safe driving in city and highway","Daily vehicle check and basic maintenance","Route planning and on-time delivery","Clean driving record"],
+"Cleaner":["Floor machine and chemical cleaning","Hotel, hospital and office cleaning","Waste handling and hygiene rules","Team work and supervisor reporting"],
+"Welder":["Arc and MIG welding","Steel structure fabrication","Cutting, grinding and finishing","Safety rules and PPE use"],
+"Carpenter":["Door, window and furniture making","Shuttering and formwork","Measurement and cutting accuracy","Repair and polishing"],
+"Steel Fixer":["Rebar cutting, bending and fixing","Reading bar bending schedule","Column, beam and slab reinforcement","Site safety and team coordination"],
+"AC Technician":["Split and window AC installation","Gas charging and leak repair","Compressor and PCB fault checking","Preventive maintenance"],
+"Accountant":["Accounts payable and receivable","Bank reconciliation and month-end closing","Excel, QuickBooks and payroll","VAT and reporting support"]
+};
+function v(id){return document.getElementById(id).value}
+function u(){
+var role=v('role'), sk=skills[role]||[];
+document.getElementById('cv').innerHTML=
+'<h2>'+v('name')+'</h2><div class="role">'+role+'</div>'+
+'<div>'+v('phone')+'<br>'+v('addr')+'<br>Date of Birth: '+v('dob')+' | Nationality: Bangladeshi | Passport Valid Until: '+v('pass')+'</div>'+
+'<h3>Work Experience</h3><b>'+role+' — '+v('comp')+'</b><br>'+v('years')+'<p>'+v('desc')+'</p>'+
+'<h3>Skills</h3><ul>'+sk.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ul>'+
+(v('cert')?'<h3>Certificate / Training</h3>'+v('cert'):'')+
+'<h3>Languages</h3>'+v('lang')+
+'<h3>Declaration</h3>I declare that the above information is true and correct.';
+}
+u();
+</script></body></html>
